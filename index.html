@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Cliente Ouro — proposta de fidelização da Bezerra Oliveira · Mh3 Moto Parts. Mais que clientes, parceiros de valor.">
+<link rel="icon" href="data:,">
+<title>Cliente Ouro — apresentação</title>
+<style>
+  :root{
+    --navy:#0b1f3a; --navy-2:#10294d; --ink:#16233a; --muted:#5b6b82;
+    --paper:#f7f5ef; --card:#ffffff; --line:#e3ddcf;
+    --gold:#c9971c; --gold-2:#e8bc4a; --gold-soft:#f6ead0;
+    --teal:#0e7c7b;
+    --shadow:0 18px 45px rgba(11,31,58,.12);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ink:#eef2f8; --muted:#a9b6c9; --paper:#0d1626; --card:#13223c;
+      --line:#26395c; --gold-soft:#2a2410; --shadow:0 18px 45px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important;animation:none!important}
+  }
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button{min-height:2.25rem;font:inherit;cursor:pointer}
+  a{color:inherit}
+  .progress{position:fixed;inset:0 auto auto 0;height:4px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-2));z-index:60}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;color:#f4f7fc;
+    background:
+      radial-gradient(900px 520px at 85% -10%, rgba(232,188,74,.28), transparent 60%),
+      radial-gradient(700px 500px at -10% 110%, rgba(14,124,123,.35), transparent 60%),
+      linear-gradient(150deg,var(--navy) 0%,var(--navy-2) 58%,#0a2e3f 100%);
+  }
+  .hero-inner{max-width:1180px;margin:0 auto;padding:clamp(2.2rem,6vw,4.5rem) clamp(1.1rem,4vw,2.5rem) clamp(2.4rem,6vw,4rem);
+    display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+  .brand{display:flex;align-items:center;gap:.7rem;font-weight:600;letter-spacing:.02em;color:#dbe6f5}
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--gold-2);box-shadow:0 0 0 5px rgba(232,188,74,.18)}
+  .brand small{display:block;font-weight:500;color:#9fb4d0;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase}
+  h1{font-size:clamp(3rem,9vw,6.2rem);line-height:.98;margin:1.1rem 0 .6rem;letter-spacing:-.02em;font-weight:800}
+  h1 .ouro{background:linear-gradient(92deg,#f3d27a,#c9971c 55%,#f0cd6e);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tagline{font-size:clamp(1.25rem,3vw,1.7rem);font-weight:650;margin:0 0 .8rem}
+  .hero-sub{color:#c3d2e8;max-width:34rem;margin:0 0 1.6rem;font-size:1.05rem}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:.7rem}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.72rem 1.25rem;border-radius:999px;
+    text-decoration:none;font-weight:700;border:1px solid transparent;transition:transform .15s ease,background .15s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-gold{background:linear-gradient(92deg,var(--gold-2),var(--gold));color:#231a02}
+  .btn-ghost{border-color:rgba(219,230,245,.45);color:#eaf1fb;background:rgba(255,255,255,.04)}
+  .hero-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-top:2rem;max-width:36rem}
+  .fact{border:1px solid rgba(219,230,245,.22);border-radius:14px;padding:.8rem .9rem;background:rgba(255,255,255,.04)}
+  .fact b{display:block;font-size:1.35rem;line-height:1.1;color:#f3d27a}
+  .fact span{font-size:.82rem;color:#b9cbe4}
+  .medal-wrap{display:flex;justify-content:center}
+  .medal{width:min(340px,78vw);height:auto;filter:drop-shadow(0 24px 40px rgba(0,0,0,.35))}
+
+  /* ---------- Nav ---------- */
+  .nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-inner{max-width:1180px;margin:0 auto;padding:.55rem clamp(1.1rem,4vw,2.5rem);
+    display:flex;gap:.35rem;overflow-x:auto;scrollbar-width:none}
+  .nav-inner::-webkit-scrollbar{display:none}
+  .nav a{white-space:nowrap;text-decoration:none;font-weight:600;font-size:.92rem;color:var(--muted);
+    padding:.5rem .85rem;border-radius:999px;min-height:2.25rem;display:inline-flex;align-items:center}
+  .nav a:hover{color:var(--ink)}
+  .nav a.active{background:var(--navy);color:#f3d27a}
+  @media (prefers-color-scheme: dark){.nav a.active{background:var(--gold);color:#231a02}}
+
+  /* ---------- Sections ---------- */
+  main{max-width:1180px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2.5rem)}
+  section{padding:clamp(2.6rem,7vw,4.5rem) 0 0;scroll-margin-top:4.2rem}
+  .kicker{display:flex;align-items:center;gap:.6rem;color:var(--gold);font-weight:800;letter-spacing:.16em;
+    text-transform:uppercase;font-size:.78rem;margin:0 0 .6rem}
+  .kicker::after{content:"";height:1px;flex:0 0 3rem;background:var(--gold)}
+  h2{font-size:clamp(1.8rem,4.5vw,2.7rem);line-height:1.12;margin:0 0 .7rem;letter-spacing:-.015em;font-weight:800}
+  .lead{color:var(--muted);max-width:44rem;margin:0 0 1.8rem;font-size:1.06rem}
+  .grid{display:grid;gap:1rem}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;box-shadow:var(--shadow)}
+  .card h3{margin:.2rem 0 .5rem;font-size:1.12rem}
+  .card p{margin:0;color:var(--muted)}
+  .num{display:inline-flex;align-items:center;justify-content:center;width:2.4rem;height:2.4rem;border-radius:50%;
+    background:var(--gold-soft);color:var(--gold);font-weight:800;font-size:1.05rem;border:1px solid color-mix(in srgb,var(--gold) 35%,transparent)}
+  .icon{width:2.6rem;height:2.6rem;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;
+    background:linear-gradient(140deg,var(--navy),var(--navy-2));color:#f3d27a}
+  .icon svg{width:1.35rem;height:1.35rem}
+
+  /* Desafio flow */
+  .flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:.8rem}
+  .flow .arrow{align-self:center;color:var(--gold);font-size:1.6rem;font-weight:800}
+  .flow .card.highlight{background:linear-gradient(150deg,var(--navy),var(--navy-2));color:#f4f7fc;border-color:transparent}
+  .flow .card.highlight p{color:#c3d2e8}
+  .flow .card.highlight h3{color:#f3d27a}
+
+  /* Chips */
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+  .chip{border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);background:var(--gold-soft);
+    color:var(--ink);border-radius:999px;padding:.42rem .9rem;font-weight:650;font-size:.92rem}
+  .chip.plain{background:var(--card);border-color:var(--line)}
+
+  /* Jornada stepper */
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem;margin-bottom:1rem}
+  .step-btn{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem .8rem;text-align:left;
+    color:var(--ink);transition:border-color .15s ease,background .15s ease;min-height:6.2rem}
+  .step-btn .n{display:block;font-size:.78rem;font-weight:800;letter-spacing:.12em;color:var(--gold);text-transform:uppercase;margin-bottom:.3rem}
+  .step-btn .t{font-weight:750;font-size:1.02rem;line-height:1.25}
+  .step-btn[aria-selected="true"]{background:linear-gradient(150deg,var(--navy),var(--navy-2));color:#f4f7fc;border-color:transparent}
+  .step-btn[aria-selected="true"] .n{color:#f3d27a}
+  .step-panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:clamp(1.3rem,3vw,2rem);box-shadow:var(--shadow);display:flex;gap:1.2rem;align-items:flex-start}
+  .step-panel h3{margin:.1rem 0 .4rem;font-size:1.35rem}
+  .step-panel p{margin:0;color:var(--muted);max-width:42rem}
+  .step-progress{display:flex;gap:.4rem;margin-top:1.1rem}
+  .step-progress span{height:5px;flex:1;border-radius:99px;background:var(--line)}
+  .step-progress span.on{background:linear-gradient(90deg,var(--gold),var(--gold-2))}
+
+  /* Piloto timeline */
+  .timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;position:relative}
+  .timeline::before{content:"";position:absolute;left:0;right:0;top:1.2rem;height:2px;
+    background:linear-gradient(90deg,var(--gold),var(--gold-2));opacity:.55}
+  .phase{position:relative;padding-top:2.6rem}
+  .phase::before{content:"";position:absolute;top:.55rem;left:1.2rem;width:1.3rem;height:1.3rem;border-radius:50%;
+    background:var(--paper);border:4px solid var(--gold)}
+  .phase .card{height:100%}
+  .note{margin-top:1.1rem;border:1px dashed color-mix(in srgb,var(--gold) 55%,transparent);
+    background:var(--gold-soft);border-radius:14px;padding:1rem 1.2rem;color:var(--ink)}
+  .note b{color:var(--gold)}
+
+  /* Indicadores */
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;box-shadow:var(--shadow)}
+  .kpi .bar{height:6px;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--gold-2));width:44%;margin-bottom:1rem}
+  .kpi h3{margin:0 0 .3rem;font-size:1.1rem}
+  .kpi p{margin:0;color:var(--muted);font-size:.95rem}
+
+  /* Decisão */
+  .decision{background:linear-gradient(150deg,var(--navy) 0%,var(--navy-2) 60%,#0a2e3f 100%);
+    color:#f4f7fc;border-radius:26px;padding:clamp(1.6rem,4vw,2.8rem);position:relative;overflow:hidden}
+  .decision::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;
+    right:-160px;top:-200px;background:radial-gradient(circle,rgba(232,188,74,.35),transparent 65%)}
+  .decision h2{color:#fff;position:relative;z-index:1}
+  .decision .lead{color:#c3d2e8;position:relative;z-index:1}
+  .decision-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;position:relative;z-index:1}
+  .decision .card{background:rgba(255,255,255,.06);border-color:rgba(219,230,245,.22);box-shadow:none;color:#f4f7fc}
+  .decision .card p{color:#c3d2e8}
+  .decision .chip{background:rgba(232,188,74,.14);border-color:rgba(232,188,74,.5);color:#f6e3ae}
+  footer{max-width:1180px;margin:0 auto;padding:3rem clamp(1.1rem,4vw,2.5rem) 3.5rem;text-align:center;color:var(--muted)}
+  footer .quote{font-size:clamp(1.2rem,3vw,1.6rem);font-weight:750;color:var(--ink);margin:0 0 .4rem}
+  footer p{margin:0}
+
+  /* Apresentação: anterior / próximo */
+  .presenter{position:fixed;right:1rem;bottom:calc(1rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    z-index:55;display:flex;gap:.45rem}
+  .presenter button{width:3rem;height:3rem;border-radius:50%;border:1px solid var(--line);
+    background:var(--card);color:var(--ink);font-size:1.15rem;box-shadow:var(--shadow);
+    display:inline-flex;align-items:center;justify-content:center}
+  .presenter button:hover{border-color:var(--gold);color:var(--gold)}
+
+  @media (max-width:880px){
+    .hero-inner{grid-template-columns:1fr}
+    .medal-wrap{order:-1;justify-content:flex-start}
+    .medal{width:150px}
+    .grid-3,.kpis{grid-template-columns:1fr}
+    .grid-2,.decision-grid{grid-template-columns:1fr}
+    .flow{grid-template-columns:1fr}
+    .flow .arrow{transform:rotate(90deg);justify-self:center}
+    section{scroll-margin-top:9.8rem}
+    .nav-inner{flex-wrap:wrap;overflow-x:visible}
+    .nav a{padding:.42rem .7rem;font-size:.88rem}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .step-btn:last-child{grid-column:span 2}
+    .step-btn{min-height:4.6rem}
+    .presenter{display:none}
+    .timeline{grid-template-columns:1fr}
+    .timeline::before{left:1.8rem;right:auto;top:0;bottom:0;width:2px;height:auto}
+    .phase{padding:0 0 0 3.4rem}
+    .phase::before{left:1.15rem;top:1.2rem}
+    .hero-facts{grid-template-columns:repeat(3,1fr)}
+    .fact b{font-size:1.1rem}
+    .step-panel{flex-direction:column;gap:.8rem}
+  }
+  @media print{
+    .nav,.presenter,.progress,.hero-cta{display:none!important}
+    body{background:#fff}
+    section{padding-top:1.6rem;break-inside:avoid}
+    .card,.kpi,.step-panel{box-shadow:none}
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="hero" id="inicio">
+  <div class="hero-inner">
+    <div>
+      <div class="brand">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Bezerra Oliveira · Mh3 Moto Parts
+          <small>Proposta para avaliação da Diretoria</small>
+        </span>
+      </div>
+      <h1>Cliente <span class="ouro">Ouro</span></h1>
+      <p class="tagline">Mais que clientes, parceiros de valor.</p>
+      <p class="hero-sub">Fidelidade em benefícios, relacionamento em parceria: um programa para transformar compra em relacionamento — e preferência em permanência.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#proposta">Ver a proposta
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#piloto">Piloto de 90 dias</a>
+      </div>
+      <div class="hero-facts">
+        <div class="fact"><b>6 meses</b><span>ciclo de conquista da categoria</span></div>
+        <div class="fact"><b>90 dias</b><span>de piloto antes de escalar</span></div>
+        <div class="fact"><b>1 decisão</b><span>aprovar o próximo passo</span></div>
+      </div>
+    </div>
+    <div class="medal-wrap" aria-hidden="true">
+      <svg class="medal" viewBox="0 0 320 320" role="img" aria-label="">
+        <defs>
+          <linearGradient id="goldRing" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f3d27a"/><stop offset=".55" stop-color="#c9971c"/><stop offset="1" stop-color="#f0cd6e"/>
+          </linearGradient>
+          <linearGradient id="goldCore" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#17335e"/><stop offset="1" stop-color="#0b1f3a"/>
+          </linearGradient>
+        </defs>
+        <circle cx="160" cy="160" r="148" fill="none" stroke="rgba(232,188,74,.25)" stroke-width="1.5" stroke-dasharray="3 7"/>
+        <circle cx="160" cy="160" r="128" fill="url(#goldCore)" stroke="url(#goldRing)" stroke-width="7"/>
+        <circle cx="160" cy="160" r="104" fill="none" stroke="rgba(243,210,122,.45)" stroke-width="1.5"/>
+        <!-- engrenagem -->
+        <g fill="url(#goldRing)">
+          <path d="M160 84l7 16 16-6 2 17 17 1-5 16 15 8-11 13 11 13-15 8 5 16-17 1-2 17-16-6-7 16-7-16-16 6-2-17-17-1 5-16-15-8 11-13-11-13 15-8-5-16 17-1 2-17 16 6z" opacity=".92"/>
+        </g>
+        <circle cx="160" cy="160" r="52" fill="#0b1f3a"/>
+        <circle cx="160" cy="160" r="52" fill="none" stroke="rgba(243,210,122,.6)" stroke-width="1.5"/>
+        <!-- estrela -->
+        <path d="M160 122l11.8 23.9 26.4 3.8-19.1 18.6 4.5 26.3L160 182.2l-23.6 12.4 4.5-26.3-19.1-18.6 26.4-3.8z" fill="url(#goldRing)"/>
+        <text x="160" y="252" text-anchor="middle" fill="#f3d27a" font-size="17" font-weight="700" letter-spacing="6">OURO</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Seções da apresentação">
+  <div class="nav-inner" id="navInner">
+    <a href="#proposta">Proposta</a>
+    <a href="#desafio">Desafio</a>
+    <a href="#elegibilidade">Elegibilidade</a>
+    <a href="#beneficios">Benefícios</a>
+    <a href="#jornada">Jornada</a>
+    <a href="#piloto">Piloto 90 dias</a>
+    <a href="#indicadores">Indicadores</a>
+    <a href="#decisao">Decisão</a>
+  </div>
+</nav>
+
+<main>
+  <!-- 01 Proposta -->
+  <section id="proposta">
+    <p class="kicker">01 · Proposta inicial</p>
+    <h2>Transformar compra em relacionamento</h2>
+    <p class="lead">Uma proposta inicial para avaliação da Diretoria: reconhecer quem já compra, criar motivos concretos para permanecer e aproximar o cliente da Mh3 Moto Parts.</p>
+    <div class="grid grid-3">
+      <article class="card">
+        <span class="num">1</span>
+        <h3>Programa próprio</h3>
+        <p>Programa de fidelização independente do Cliente Parceiro, com identidade e regras próprias.</p>
+      </article>
+      <article class="card">
+        <span class="num">2</span>
+        <h3>Reconhecimento ativo</h3>
+        <p>Reconhece clientes ativos e cria motivos concretos para permanecer e comprar novamente.</p>
+      </article>
+      <article class="card">
+        <span class="num">3</span>
+        <h3>Mais proximidade</h3>
+        <p>Aproxima o cliente da Mh3 Moto Parts, fortalecendo o vínculo além do preço.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 02 Desafio -->
+  <section id="desafio">
+    <p class="kicker">02 · Desafio comercial</p>
+    <h2>Preço bom, sozinho, nem sempre segura o cliente</h2>
+    <p class="lead">O programa responde a um desafio comercial real: transformar preferência em vínculo, recorrência e percepção de valor.</p>
+    <div class="flow">
+      <article class="card">
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19V9m0 10h16M8 15l3.5-4 3 2.5L19 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3>Ponto de partida</h3>
+        <p>Bons preços, sozinhos, nem sempre garantem permanência.</p>
+      </article>
+      <span class="arrow" aria-hidden="true">→</span>
+      <article class="card highlight">
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7.5-4.6-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 12C19.5 16.4 12 21 12 21Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+        <h3>Resposta</h3>
+        <p>O Cliente Ouro transforma preferência em vínculo, recorrência e percepção de valor.</p>
+      </article>
+      <span class="arrow" aria-hidden="true">→</span>
+      <article class="card">
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg></span>
+        <h3>Objetivo</h3>
+        <p>Aumentar retenção, estimular novas compras e fortalecer a presença da Mh3 Moto Parts.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 03 Elegibilidade -->
+  <section id="elegibilidade">
+    <p class="kicker">03 · Elegibilidade e conquista</p>
+    <h2>Quem entra — e como conquista a categoria Ouro</h2>
+    <p class="lead">A conquista acontece em um ciclo de seis meses, com meta de compras acumuladas definida a partir da carteira real da empresa.</p>
+    <div class="grid grid-2">
+      <article class="card">
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3.5" stroke="currentColor" stroke-width="2"/><path d="M3 20c.8-3.4 3.2-5 6-5s5.2 1.6 6 5M16 5.5a3.5 3.5 0 0 1 0 6M18.5 15.4c1.5.7 2.4 2.2 2.8 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <h3>Clientes ativos</h3>
+        <p>Com potencial de crescimento, frequência de compras e relacionamento contínuo com a empresa.</p>
+      </article>
+      <article class="card">
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <h3>Ciclo de seis meses</h3>
+        <p>Meta de compras acumuladas no semestre, definida a partir da carteira real da empresa.</p>
+      </article>
+    </div>
+    <p style="margin:1.4rem 0 0;font-weight:700">Critérios combinados de avaliação</p>
+    <div class="chips" aria-label="Critérios de elegibilidade">
+      <span class="chip">Volume de compras</span>
+      <span class="chip">Frequência</span>
+      <span class="chip">Pontualidade</span>
+      <span class="chip">Cadastro atualizado</span>
+      <span class="chip">Regularidade</span>
+    </div>
+  </section>
+
+  <!-- 04 Benefícios -->
+  <section id="beneficios">
+    <p class="kicker">04 · Arquitetura de benefícios</p>
+    <h2>Benefícios que combinam margem e reconhecimento</h2>
+    <p class="lead">Vantagem comercial para o cliente, com cuidado para preservar a margem — e reconhecimento que faz a categoria ser desejada.</p>
+    <div class="grid grid-3">
+      <article class="card">
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3.5 12.5v-9h9L21 12l-8.5 8.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg></span>
+        <h3>Comerciais</h3>
+        <p>Ofertas exclusivas, campanhas antecipadas, condições especiais e frete diferenciado quando viável.</p>
+      </article>
+      <article class="card">
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-3.1A8 8 0 1 1 21 12Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 11h7M8.5 14h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <h3>Relacionamento</h3>
+        <p>Atendimento prioritário, canal exclusivo, acompanhamento do representante e acesso antecipado a lançamentos.</p>
+      </article>
+      <article class="card">
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 10v4l3 .5V9.5zM7 9.5 18 4v16l-11-5.5M9.5 15.5V19a2 2 0 0 0 4 0v-2.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3>Comunicação própria</h3>
+        <p>Boas-vindas, reconhecimento da conquista e ativação de novas campanhas com identidade do programa.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 05 Jornada -->
+  <section id="jornada">
+    <p class="kicker">05 · Jornada semestral</p>
+    <h2>Uma jornada simples, acompanhada a cada semestre</h2>
+    <p class="lead">Toque em cada etapa para apresentar o caminho do cliente, do cadastro à renovação da categoria.</p>
+    <div class="steps" role="tablist" aria-label="Etapas da jornada semestral" id="steps"></div>
+    <div class="step-panel" role="tabpanel" aria-live="polite">
+      <span class="num" id="stepNum">1</span>
+      <div style="flex:1">
+        <h3 id="stepTitle">Cadastro</h3>
+        <p id="stepText">Vínculo ao registro comercial.</p>
+        <div class="step-progress" id="stepProgress" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 Piloto -->
+  <section id="piloto">
+    <p class="kicker">06 · Teste antes de escalar</p>
+    <h2>Piloto de 90 dias</h2>
+    <p class="lead">Testar em escala controlada, medir a aceitação e só então decidir sobre ajustes, expansão ou encerramento.</p>
+    <div class="timeline">
+      <div class="phase"><article class="card">
+        <h3>1 · Início</h3>
+        <p>Planejar regras, metas e benefícios do programa.</p>
+      </article></div>
+      <div class="phase"><article class="card">
+        <h3>2 · Estrutura</h3>
+        <p>Mapear clientes elegíveis e estruturar o acompanhamento.</p>
+      </article></div>
+      <div class="phase"><article class="card">
+        <h3>3 · Execução</h3>
+        <p>Divulgar, executar o piloto e medir a aceitação dos clientes.</p>
+      </article></div>
+      <div class="phase"><article class="card">
+        <h3>4 · Decisão</h3>
+        <p>Avaliar ajustes, expansão ou encerramento do programa.</p>
+      </article></div>
+    </div>
+    <p class="note"><b>Importante:</b> as metas e condições comerciais dependem de validação das áreas responsáveis e de aprovação da Diretoria.</p>
+  </section>
+
+  <!-- 07 Indicadores -->
+  <section id="indicadores">
+    <p class="kicker">07 · Indicadores do piloto</p>
+    <h2>O que vamos acompanhar nos 90 dias</h2>
+    <p class="lead">Seis indicadores para decidir com dados — não com impressão — se o programa merece escalar.</p>
+    <div class="kpis">
+      <article class="kpi"><div class="bar"></div><h3>Cadastro</h3><p>Clientes vinculados e com cadastro atualizado no programa.</p></article>
+      <article class="kpi"><div class="bar"></div><h3>Recorrência</h3><p>Frequência de compras dos clientes participantes no ciclo.</p></article>
+      <article class="kpi"><div class="bar"></div><h3>Ticket médio</h3><p>Valor médio por compra durante o piloto.</p></article>
+      <article class="kpi"><div class="bar"></div><h3>Retenção</h3><p>Clientes que permanecem ativos e seguem comprando.</p></article>
+      <article class="kpi"><div class="bar"></div><h3>Inadimplência</h3><p>Pontualidade e situação financeira dos participantes.</p></article>
+      <article class="kpi"><div class="bar"></div><h3>Custo dos benefícios</h3><p>Quanto os benefícios custam em relação ao retorno gerado.</p></article>
+    </div>
+  </section>
+
+  <!-- 08 Decisão -->
+  <section id="decisao">
+    <div class="decision">
+      <p class="kicker">08 · Próximo passo</p>
+      <h2>A decisão agora é aprovar o próximo passo</h2>
+      <p class="lead">Validar, definir responsáveis e iniciar o piloto de 90 dias com acompanhamento desde o primeiro dia.</p>
+      <div class="decision-grid">
+        <article class="card">
+          <span class="num">1</span>
+          <h3>Validar as regras</h3>
+          <p>Critérios de elegibilidade, meta semestral e benefícios do programa.</p>
+        </article>
+        <article class="card">
+          <span class="num">2</span>
+          <h3>Definir responsáveis e começar</h3>
+          <p>Iniciar o piloto de 90 dias acompanhando cadastro, recorrência, ticket médio, retenção, inadimplência e custo dos benefícios.</p>
+        </article>
+      </div>
+      <div class="chips" aria-label="Áreas envolvidas">
+        <span class="chip">Comercial</span>
+        <span class="chip">Crédito e Cobrança</span>
+        <span class="chip">Cadastro</span>
+        <span class="chip">Marketing</span>
+        <span class="chip">Diretoria</span>
+        <span class="chip">Tecnologia</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="quote">“Mais que clientes, parceiros de valor.”</p>
+  <p>Cliente Ouro · Bezerra Oliveira · Mh3 Moto Parts — fidelidade em benefícios, relacionamento em parceria.</p>
+</footer>
+
+<div class="presenter" aria-label="Navegação da apresentação">
+  <button type="button" id="prevBtn" aria-label="Seção anterior">↑</button>
+  <button type="button" id="nextBtn" aria-label="Próxima seção">↓</button>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Barra de progresso de leitura */
+  var progress = document.getElementById("progress");
+  function onScroll(){
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+    progress.style.width = pct + "%";
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+
+  /* Jornada semestral interativa */
+  var journey = [
+    {title:"Cadastro",    text:"Vínculo do cliente ao registro comercial, ponto de partida da jornada no programa."},
+    {title:"Acompanhamento", text:"Compras acompanhadas durante todo o ciclo de seis meses."},
+    {title:"Apuração",    text:"Faturamento, frequência e situação financeira são apurados ao fim do ciclo."},
+    {title:"Conquista",   text:"Comunicação oficial da categoria Ouro e acesso aos benefícios do programa."},
+    {title:"Renovação",   text:"Revisão da categoria ao final do semestre para o ciclo seguinte."}
+  ];
+  var stepsEl = document.getElementById("steps");
+  var stepNum = document.getElementById("stepNum");
+  var stepTitle = document.getElementById("stepTitle");
+  var stepText = document.getElementById("stepText");
+  var stepProgress = document.getElementById("stepProgress");
+  var buttons = [];
+
+  journey.forEach(function(step, i){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "step-btn";
+    b.setAttribute("role","tab");
+    b.setAttribute("aria-selected", i === 0 ? "true" : "false");
+    b.innerHTML = '<span class="n">Etapa ' + (i+1) + '</span><span class="t">' + step.title + '</span>';
+    b.addEventListener("click", function(){ selectStep(i); });
+    stepsEl.appendChild(b);
+    buttons.push(b);
+
+    var seg = document.createElement("span");
+    if (i === 0) seg.className = "on";
+    stepProgress.appendChild(seg);
+  });
+
+  function selectStep(i){
+    buttons.forEach(function(b, j){ b.setAttribute("aria-selected", j === i ? "true" : "false"); });
+    Array.prototype.forEach.call(stepProgress.children, function(seg, j){
+      seg.className = j <= i ? "on" : "";
+    });
+    stepNum.textContent = String(i + 1);
+    stepTitle.textContent = journey[i].title;
+    stepText.textContent = journey[i].text;
+  }
+
+  /* Navegação por seções (apresentação) */
+  var sections = ["inicio","proposta","desafio","elegibilidade","beneficios","jornada","piloto","indicadores","decisao"]
+    .map(function(id){ return document.getElementById(id); })
+    .filter(Boolean);
+
+  function currentIndex(){
+    var y = window.scrollY + window.innerHeight * 0.35;
+    var idx = 0;
+    sections.forEach(function(sec, i){ if (sec.offsetTop <= y) idx = i; });
+    return idx;
+  }
+  function goTo(i){
+    i = Math.max(0, Math.min(sections.length - 1, i));
+    sections[i].scrollIntoView({behavior:"smooth", block:"start"});
+  }
+  document.getElementById("prevBtn").addEventListener("click", function(){ goTo(currentIndex() - 1); });
+  document.getElementById("nextBtn").addEventListener("click", function(){ goTo(currentIndex() + 1); });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "ArrowDown" || e.key === "PageDown") { e.preventDefault(); goTo(currentIndex() + 1); }
+    if (e.key === "ArrowUp" || e.key === "PageUp") { e.preventDefault(); goTo(currentIndex() - 1); }
+  });
+
+  /* Destaque da seção ativa no menu */
+  var navLinks = {};
+  Array.prototype.forEach.call(document.querySelectorAll(".nav a"), function(a){
+    navLinks[a.getAttribute("href").slice(1)] = a;
+  });
+  if ("IntersectionObserver" in window){
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting && navLinks[entry.target.id]){
+          Object.keys(navLinks).forEach(function(k){ navLinks[k].classList.remove("active"); });
+          navLinks[entry.target.id].classList.add("active");
+        }
+      });
+    }, {rootMargin:"-40% 0px -55% 0px"});
+    sections.forEach(function(sec){ observer.observe(sec); });
+  }
+})();
+</script>
+</body>
+</html>
